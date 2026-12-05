@@ -168,7 +168,7 @@ YApi 提供注册 / 登录与用户中心，并采用**扁平化权限模型**�
   - 响应全局变量：`mockJson`、`resHeader`、`httpCode`、`delay`、`Random`（可添加自定义占位符）。
 - **Mock 优先级**：Mock 期望 > 自定义 Mock 脚本 > 项目全局 Mock 脚本 > 普通 Mock；前面已匹配到数据时后续 Mock 不再返回。
 
-**延伸阅读**：[高级 Mock](documents/adv_mock.md)、[Mock 期望](documents/adv_mock.md#Mock-期望)、[自定义 Mock 脚本](documents/adv_mock.md#自定义-Mock-脚本)。
+**延伸阅读**：[高级 Mock](documents/adv_mock.md)、[Mock 期望](documents/adv_mock.md#mock-期望)、[自定义 Mock 脚本](documents/adv_mock.md#自定义-mock-脚本)。
 
 ## 8. 自动化测试
 
