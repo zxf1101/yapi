@@ -42,6 +42,75 @@
 - 开放接口：默认为关闭状态，用户可以在 数据导出 时选择只导出公开接口
 
 
+## 接口示例
+
+下面通过一个完整的示例，说明如何在 YApi 中描述一个典型的 HTTP JSON 接口。示例中的基本信息、请求参数、请求示例与响应示例前后保持一致，可直接照抄到接口编辑面板中修改使用。
+
+### 基本信息
+
+| 项 | 内容 |
+| --- | --- |
+| 接口名称 | 获取用户信息 |
+| 请求方法 | `GET` |
+| 请求路径 | `/api/v1/users/{userId}` |
+| 接口描述 | 根据用户 ID 查询用户基础信息 |
+
+### 请求参数
+
+| 参数位置 | 参数名称 | 类型 | 是否必填 | 示例值 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| Path | `userId` | `string` | 是 | `10001` | 用户 ID，用于定位要查询的用户 |
+| Query | `fields` | `string` | 否 | `id,name,email` | 需要返回的字段，多个字段以英文逗号分隔 |
+| Header | `Authorization` | `string` | 是 | `Bearer <access_token>` | 访问令牌，示例中使用占位符 |
+
+### 请求示例
+
+```bash
+curl -X GET 'https://api.example.com/api/v1/users/10001?fields=id,name,email' \
+  -H 'Authorization: Bearer <access_token>'
+```
+
+### 响应示例
+
+成功响应（HTTP 200）：
+
+```json
+{
+  "errcode": 0,
+  "errmsg": "ok",
+  "data": {
+    "id": "10001",
+    "name": "示例用户",
+    "email": "user10001@example.com"
+  }
+}
+```
+
+失败响应（HTTP 404，用户不存在）：
+
+```json
+{
+  "errcode": 404,
+  "errmsg": "user not found",
+  "data": null
+}
+```
+
+### YApi 配置提示
+
+| 示例内容 | YApi 编辑面板位置 | 填写方式 |
+| --- | --- | --- |
+| 接口名称“获取用户信息” | 基本信息 / 接口名称 | 原样填写 |
+| 请求方法 `GET` | 基本设置 / 接口路径前的 HTTP 方法 | 选择 `GET` |
+| 请求路径 `/api/v1/users/{userId}` | 基本设置 / 接口路径 | 原样填写，保留 `{userId}` 动态路由占位 |
+| 接口描述 | 备注 & 其他 / 接口描述 | 原样填写 |
+| 路径参数 `userId` | 基本设置 / 接口路径及请求参数说明 | 在路径中以 `{userId}` 表示；示例值 `10001` 在参数表和请求示例中说明，不新增未文档化的 UI 行为 |
+| Query 参数 `fields` | 请求参数设置 / Query 参数 | 添加参数 `fields`，类型为 `string`，示例值 `id,name,email` |
+| Header `Authorization` | 请求参数设置 / Headers | 添加参数 `Authorization`，示例值使用 `Bearer <access_token>` 占位符 |
+| 成功响应 JSON | 返回数据设置 | 填入成功响应示例 |
+| 失败响应 JSON | 接口描述或备注中的失败响应说明 | 作为失败场景示例记录；本需求不要求配置高级 Mock 或多状态码返回 |
+
+
 ## 接口运行
 接口运行功能，是用来测试真实接口的，类似『Postman』的功能。
 
